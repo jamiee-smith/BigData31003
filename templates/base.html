@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}LuckyCloud{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- navigation bar -->
+
+    <nav class="navbar">
+
+        <a class="logo" href="/">☁ LuckyCloud</a>
+
+        <div class="nav-links">
+
+            <a href="/">Overview</a>
+
+            <a href="/number-checker">
+            Number Checker
+            </a>
+
+            <a href="/leaderboard">
+            Leaderboard
+            </a>
+
+            <a href="/crossover">
+                Crossover Analysis
+            </a>
+
+        </div>
+
+        <span class="nav-label">
+            Lottery Analytics
+        </span>
+
+    </nav>
+
+
+    <!-- individual page content -->
+    <main class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- footer -->
+    <footer>
+        <p>LuckyCloud | Cloud Computing Project</p>
+
+        <p>
+            Data provided by the
+            New York State Gaming Commission.
+        </p>
+
+        <p>For educational and statistical analysis purposes.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

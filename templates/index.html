@@ -1,0 +1,143 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+LuckyCloud | Dashboard
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="eyebrow">LOTTERY DATA ANALYTICS</span>
+
+    <h1>Lottery Analytics Dashboard</h1>
+
+    <p>
+        Explore historical lottery drawings,
+        winning numbers and statistical trends.
+    </p>
+
+</section>
+
+<!-- summary statistics -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Historical Drawings</p>
+        <h2 id="total-drawings">--</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Mega Millions Drawings</p>
+        <h2 id="mega-count">--</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Powerball Drawings</p>
+        <h2 id="powerball-count">--</h2>
+    </div>
+
+</div>
+
+<h2 class="section-title">Latest Winning Numbers</h2>
+
+<p id="data-status" role="status">Loading lottery data...</p>
+
+<div class="lottery-grid">
+
+    <!-- mega millions -->
+    <div class="lottery-card" id="mega-millions">
+
+        <h2 class="mega-title">Mega Millions</h2>
+
+        <p id="mega-date">Loading...</p>
+
+        <div class="ball-container" id="mega-numbers"></div>
+
+    </div>
+
+    <!-- powerball -->
+    <div class="lottery-card" id="powerball">
+
+        <h2 class="powerball-title">Powerball</h2>
+
+        <p id="powerball-date">Loading...</p>
+
+        <div class="ball-container" id="powerball-numbers"></div>
+
+    </div>
+
+</div>
+
+<!-- project information -->
+<section class="info-card">
+
+    <h2>About LuckyCloud</h2>
+
+    <p>
+        LuckyCloud is a cloud-based analytics application
+        that retrieves real historical lottery data and
+        transforms it into accessible statistical insights.
+    </p>
+
+    <p>
+        Historical frequencies do not predict future
+        independent lottery drawings.
+    </p>
+
+</section>
+
+<h2 class="section-title">Explore LuckyCloud</h2>
+
+<div class="feature-grid">
+
+    <a href="/number-checker" class="feature-card">
+
+        <div class="feature-icon">🔍</div>
+
+        <h2>Number Checker</h2>
+
+        <p>
+            Search your selected numbers against
+            thousands of historical lottery drawings.
+        </p>
+
+        <span>Explore historical matches →</span>
+
+    </a>
+
+    <a href="/leaderboard" class="feature-card">
+
+        <div class="feature-icon">🏆</div>
+
+        <h2>Leaderboard</h2>
+
+        <p>
+            Explore historical number frequencies
+            and repeated winning combinations.
+        </p>
+
+        <span>View rankings →</span>
+
+    </a>
+
+    <a href="/crossover" class="feature-card">
+
+        <div class="feature-icon">📊</div>
+
+        <h2>Crossover Analysis</h2>
+
+        <p>
+            Discover shared winning combinations
+            between Mega Millions and Powerball.
+        </p>
+
+        <span>Compare lotteries →</span>
+
+    </a>
+
+</div>
+
+
+{% endblock %}

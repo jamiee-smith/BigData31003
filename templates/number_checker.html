@@ -1,0 +1,177 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+LuckyCloud | Number Checker
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="eyebrow">HISTORICAL NUMBER SEARCH</span>
+
+    <h1>Have Your Numbers Ever Won?</h1>
+
+    <p>
+        Search historical winning combinations across
+        Mega Millions and Powerball.
+    </p>
+
+</section>
+
+<section class="info-card">
+
+    <form method="GET"
+          action="{{ url_for('number_checker') }}">
+
+        <h3>Enter Your Five White Balls</h3>
+
+        <div class="number-inputs">
+
+            {% for i in range(5) %}
+
+            <input
+                type="number"
+                name="ball"
+                min="1"
+                max="99"
+                placeholder="{{ i + 1 }}"
+                aria-label="White ball {{ i + 1 }}"
+                value="{{ numbers_input[i] if i < numbers_input|length else '' }}"
+                required
+            >
+
+            {% endfor %}
+
+        </div>
+
+        <h3>Special Ball (Optional)</h3>
+
+        <div class="number-inputs">
+
+            <input
+                type="number"
+                name="special"
+                class="special-input"
+                min="1"
+                max="99"
+                placeholder="?"
+                aria-label="Special ball"
+                value="{{ special_input }}"
+            >
+
+        </div>
+
+        <button type="submit" class="primary-button">
+            Search Historical Drawings
+        </button>
+
+    </form>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+</section>
+
+
+{% if searched and not error %}
+
+<h2 class="section-title">Historical Search Results</h2>
+
+<div class="lottery-grid">
+
+    {% for game, result in results.items() %}
+
+    <section class="lottery-card">
+
+        <h2 class="{{ 'mega-title' if game == 'mega_millions'
+                      else 'powerball-title' }}">
+
+            {{ result.name }}
+
+        </h2>
+
+        <p>Five White Ball Matches</p>
+
+        <h1 class="result-count">
+            {{ result.white_matches }}
+        </h1>
+
+        {% if result.exact_matches is not none %}
+
+            <p>Exact Six-Number Matches</p>
+
+            <h1 class="result-count">
+                {{ result.exact_matches }}
+            </h1>
+
+        {% endif %}
+
+        {% for drawing in result.drawings %}
+
+        <div class="matching-drawing">
+
+            <h3>{{ drawing.draw_date }}</h3>
+
+            <div class="ball-container">
+
+                {% for i in range(1, 6) %}
+
+                    <div class="ball">
+                        {{ drawing['ball_' ~ i] }}
+                    </div>
+
+                {% endfor %}
+
+                <div class="ball {{ 'mega-ball'
+                    if game == 'mega_millions'
+                    else 'power-ball' }}">
+
+                    {{ drawing.special_ball }}
+
+                </div>
+
+            </div>
+
+            {% if special_ball is not none
+                  and drawing.special_ball == special_ball %}
+
+                <p class="success-message">
+                    Exact six-number match!
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+            <p>No matching historical drawings found.</p>
+
+        {% endfor %}
+
+    </section>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+<section class="info-card">
+
+    <h2>Understanding Your Results</h2>
+
+    <p>
+        Results are based on the available historical
+        lottery drawing records. Historical winning
+        combinations do not predict future results.
+        A matching drawing does not indicate whether
+        a winning ticket was actually purchased.
+    </p>
+
+</section>
+
+{% endblock %}

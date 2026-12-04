@@ -1,0 +1,230 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+LuckyCloud | Leaderboard
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="eyebrow">HISTORICAL FREQUENCY ANALYSIS</span>
+
+    <h1>Lottery Leaderboard</h1>
+
+    <p>
+        Explore the most frequently drawn numbers
+        and repeated winning combinations.
+    </p>
+
+</section>
+
+<!-- time period filter -->
+
+<section class="info-card">
+
+    <form method="GET" action="/leaderboard"
+          class="filter-form">
+
+        <label for="period">Select Time Period</label>
+
+        <select name="period" id="period">
+
+            <option value="all"
+                {% if period == 'all' %}selected{% endif %}>
+                All Historical Data
+            </option>
+
+            <option value="1"
+                {% if period == '1' %}selected{% endif %}>
+                Last Year
+            </option>
+
+            <option value="5"
+                {% if period == '5' %}selected{% endif %}>
+                Last Five Years
+            </option>
+
+        </select>
+
+        <button class="primary-button" type="submit">
+            Apply Filter
+        </button>
+
+    </form>
+
+</section>
+
+
+{% for game, result in results.items() %}
+
+<section class="leaderboard-section">
+
+    <h1 class="{{ 'mega-title' if game == 'mega_millions'
+                  else 'powerball-title' }}">
+
+        {{ result.name }}
+
+    </h1>
+
+    <p class="muted">
+        Analyzing {{ "{:,}".format(result.total_drawings) }}
+        historical drawings
+    </p>
+
+    <div class="leaderboard-grid">
+
+        <!-- number frequency rankings -->
+
+        {% for heading, rankings in [
+            ('Most Drawn White Balls', result.most_common),
+            ('Least Drawn White Balls', result.least_common),
+            ('Most Drawn Special Balls', result.special_leaders)
+        ] %}
+
+        <div class="lottery-card">
+
+            <h3>{{ heading }}</h3>
+
+            {% for number, count in rankings.items() %}
+
+            <div class="ranking-row">
+
+                <span class="rank">
+                    #{{ loop.index }}
+                </span>
+
+                <div class="ranking-ball
+                    {% if heading == 'Most Drawn Special Balls' %}
+                        {{ 'mega-ball' if game == 'mega_millions'
+                            else 'power-ball' }}
+                    {% endif %}">
+
+                    {{ number }}
+
+                </div>
+
+                <div class="ranking-details">
+
+                    <div class="ranking-count">
+                        {{ count }} drawings
+                    </div>
+
+                    <div class="ranking-track">
+
+                        <div class="ranking-fill
+                            {{ 'mega-fill' if game == 'mega_millions'
+                                else 'power-fill' }}"
+
+                            style="width: {{
+                                count / result.total_drawings * 100
+                            }}%">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+                <p>No drawings in this time period.</p>
+
+            {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- repeated combinations -->
+
+    <div class="lottery-grid">
+
+        {% for heading, combinations in [
+            ('Repeated Five-Ball Combinations',
+             result.repeated_five),
+
+            ('Repeated Six-Ball Combinations',
+             result.repeated_six)
+        ] %}
+
+        <section class="lottery-card">
+
+            <h3>{{ heading }}</h3>
+
+            {% for numbers, count in combinations %}
+
+            <div class="matching-drawing">
+
+                <p>Drawn {{ count }} times</p>
+
+                <div class="ball-container">
+
+                    {% for number in numbers %}
+
+                    <div class="ball
+                        {% if loop.index == 6 %}
+                            {{ 'mega-ball'
+                                if game == 'mega_millions'
+                                else 'power-ball' }}
+                        {% endif %}">
+
+                        {{ number }}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+                <p>No repeated combinations were found
+                   in the selected time period.</p>
+
+            {% endfor %}
+
+        </section>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endfor %}
+
+
+<section class="info-card">
+
+    <h2>Understanding Historical Frequencies</h2>
+
+    <p>
+        These rankings are calculated from actual
+        historical lottery drawings.
+        Number ranges and game rules have changed over time,
+        which can affect historical frequency comparisons.
+    </p>
+
+    <p>
+        Less frequently drawn numbers include only numbers
+        observed in the selected dataset.
+    </p>
+
+    <p>
+        The ranking bars represent the percentage of
+        historical drawings containing each number.
+        Past frequency does not predict future winning numbers.
+    </p>
+
+</section>
+
+{% endblock %}

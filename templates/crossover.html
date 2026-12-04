@@ -1,0 +1,219 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+LuckyCloud | Crossover Analysis
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="eyebrow">CROSS-LOTTERY ANALYTICS</span>
+
+    <h1>Crossover Analysis</h1>
+
+    <p>
+        Explore historical winning numbers shared by
+        Mega Millions and Powerball.
+    </p>
+
+</section>
+
+<!-- summary statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>Shared Five-Ball Combinations</p>
+        <h2>{{ five_matches|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Shared Six-Ball Combinations</p>
+        <h2>{{ six_matches|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Shared Individual Numbers</p>
+        <h2>{{ individual_matches|length }}</h2>
+    </div>
+
+</div>
+
+
+<!-- shared combinations -->
+
+{% for heading, matches in [
+    ('Shared Five-Ball Combinations', five_matches),
+    ('Exact Six-Number Matches', six_matches)
+] %}
+
+<h2 class="section-title">{{ heading }}</h2>
+
+{% for match in matches %}
+
+<section class="info-card">
+
+    <div class="ball-container">
+
+        {% for number in match.numbers %}
+
+            <div class="ball">{{ number }}</div>
+
+        {% endfor %}
+
+        {% if match.special_ball is defined %}
+
+            <div class="ball shared-ball">
+                {{ match.special_ball }}
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="lottery-grid">
+
+        <div>
+
+            <h3 class="mega-title">Mega Millions</h3>
+
+            <p>
+                Drawn {{ match.mega_drawings|length }} times
+            </p>
+
+            {% for drawing in match.mega_drawings %}
+
+                <p>
+                    {{ drawing.date }} |
+                    Mega Ball: {{ drawing.special_ball }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <div>
+
+            <h3 class="powerball-title">Powerball</h3>
+
+            <p>
+                Drawn {{ match.power_drawings|length }} times
+            </p>
+
+            {% for drawing in match.power_drawings %}
+
+                <p>
+                    {{ drawing.date }} |
+                    Powerball: {{ drawing.special_ball }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<section class="info-card">
+
+    <p>
+        No matching combinations were found
+        in the available historical datasets.
+    </p>
+
+</section>
+
+{% endfor %}
+
+{% endfor %}
+
+
+<!-- individual number comparison -->
+
+<h2 class="section-title">Shared Individual Numbers</h2>
+
+<section class="info-card">
+
+    <p>
+        Individual white balls that have appeared
+        in both lotteries, ranked by combined frequency.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+
+                <tr>
+                    <th>Rank</th>
+                    <th>Number</th>
+                    <th>Mega Millions</th>
+                    <th>Powerball</th>
+                    <th>Total Appearances</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in individual_matches %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        <div class="ranking-ball">
+                            {{ row.number }}
+                        </div>
+                    </td>
+
+                    <td class="mega-title">
+                        {{ row.mega_count }}
+                    </td>
+
+                    <td class="powerball-title">
+                        {{ row.power_count }}
+                    </td>
+
+                    <td>{{ row.total }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="info-card">
+
+    <h2>Understanding Crossover Results</h2>
+
+    <p>
+        This analysis identifies historical similarities
+        between two independent lottery games.
+        Matching combinations do not imply a relationship
+        between future drawings.
+    </p>
+
+    <p>
+        The lotteries have different historical number
+        ranges, drawing schedules and dataset sizes,
+        which can affect frequency comparisons.
+    </p>
+
+</section>
+
+{% endblock %}
